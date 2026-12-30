@@ -31,11 +31,7 @@ Confirm the expected account and root identity before proceeding. Never publish 
 ### 2. Enable versioning and MFA Delete
 
 ```bash
-aws s3api put-bucket-versioning \
-  --profile root-mfa-temp \
-  --bucket YOUR_LOGGING_BUCKET \
-  --versioning-configuration Status=Enabled,MFADelete=Enabled \
-  --mfa "MFA_DEVICE_ARN CURRENT_CODE"
+aws s3api put-bucket-versioning --profile root-mfa-temp --bucket YOUR_LOGGING_BUCKET --versioning-configuration Status=Enabled,MFADelete=Enabled --mfa "MFA_DEVICE_ARN CURRENT_CODE"
 ```
 
 Replace placeholders locally. Avoid retaining MFA codes in shell history. Check bucket compatibility and lifecycle requirements before applying changes.
@@ -43,10 +39,7 @@ Replace placeholders locally. Avoid retaining MFA codes in shell history. Check 
 ### 3. Verify the configuration
 
 ```bash
-aws s3api get-bucket-versioning \
-  --profile root-mfa-temp \
-  --bucket YOUR_LOGGING_BUCKET \
-  --output json
+aws s3api get-bucket-versioning --profile root-mfa-temp --bucket YOUR_LOGGING_BUCKET --output json
 ```
 
 Expected output:
